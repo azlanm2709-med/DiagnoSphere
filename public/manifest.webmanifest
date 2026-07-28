@@ -1,0 +1,21 @@
+{
+  "name": "DiagnoSphere",
+  "short_name": "DiagnoSphere",
+  "description": "AI-powered healthcare report understanding with privacy-first design.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fbff",
+  "theme_color": "#5b6cff",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
