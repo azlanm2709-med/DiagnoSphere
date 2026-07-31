@@ -35,6 +35,16 @@ export async function generateReply(conversation = [], attachedReports = [], lan
     : ''
 
   const educationalMatch = Object.keys(knowledge).find((key) => containsAny(userText, [key, key.replace(' ', '')]))
+  const summaryPrompt = containsAny(userText, ['summarise my report', 'summarize my report', 'explain my report', 'overview of my report', "what's in my report", 'what is in my report'])
+
+  if (summaryPrompt && attachedReports.length) {
+    const report = attachedReports[0]
+    const findings = (report.observations || []).slice(0, 3).join(' ')
+    const normalNotes = (report.observations || []).filter((item) => !/abnormal|high|low|elevated|decreased|critical/i.test(item)).slice(0, 2).join(' ')
+    const simpleTerms = (report.glossary || []).slice(0, 2).map((item) => `${item.term}: ${item.definition}`).join(' ')
+
+    return `Report type: ${report.title}. Key findings: ${findings || 'No specific findings were listed.'} ${normalNotes ? `Normal points worth noting: ${normalNotes}.` : ''} ${simpleTerms ? `Simple explanations: ${simpleTerms}.` : ''} This is educational information only and not a diagnosis.${safetyNote}`
+  }
 
   if (educationalMatch && !attachedReports.length) {
     return `${knowledge[educationalMatch]}${safetyNote}`
